@@ -1,10 +1,10 @@
 # binaries
 /bin/
 /dist/
-leakguard
-leakguard.exe
-corpusgen
-corpusgen.exe
+/leakguard
+/leakguard.exe
+/corpusgen
+/corpusgen.exe
 
 # local benchmark corpora
 /bench-corpus/
