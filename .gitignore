@@ -1,0 +1,21 @@
+# binaries
+/bin/
+/dist/
+leakguard
+leakguard.exe
+corpusgen
+corpusgen.exe
+
+# local benchmark corpora
+/bench-corpus/
+*.corpus
+
+# local output
+*.sarif
+leakguard-out.*
+.leakguard-baseline.json
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/

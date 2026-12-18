@@ -1,0 +1,7 @@
+.git
+bin
+dist
+bench-corpus
+*.sarif
+leakguard
+corpusgen
