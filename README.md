@@ -183,7 +183,7 @@ Measured on 2026-12-18 on a Linux x86_64 VM (2 vCPU AMD Ryzen 7 3800X, Go
 | CLI JSON output | median **0.399 s**, 25.1 MB/s, 1,003 files/s |
 | In-process clean scan (all rules, `-cpu=1`) | 0.97 ms per 21 KB buffer, 21.69 MB/s |
 | In-process `--no-entropy` (`-cpu=1`) | 0.14 ms per 21 KB buffer, 152.68 MB/s |
-| Scan of this repository | 32 files, 103,263 bytes, 0 findings |
+| Scan of this repository | 32 files, 103,312 bytes, 0 findings |
 | Test suite | 44 test functions, `go test -race -count=1 ./...` pass |
 
 A first version ran every regexp on every line and managed 3.0 MB/s on the

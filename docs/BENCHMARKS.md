@@ -84,7 +84,7 @@ ok  	github.com/auzzybuilds/leakguard/internal/scan	4.966s
 
 ```text
 $ ./bin/leakguard scan .
-leakguard: 32 files scanned (103263 bytes), 3 skipped; 0 findings (critical 0, high 0, medium 0, low 0)
+leakguard: 32 files scanned (103312 bytes), 2 skipped; 0 findings (critical 0, high 0, medium 0, low 0)
 
 $ ./bin/leakguard git
 leakguard: 0 files scanned (0 bytes), 0 skipped (6 commits); 0 findings (critical 0, high 0, medium 0, low 0)
