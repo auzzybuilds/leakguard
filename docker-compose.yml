@@ -1,0 +1,8 @@
+services:
+  leakguard:
+    build: .
+    image: leakguard:local
+    volumes:
+      - .:/workspace:ro
+    working_dir: /workspace
+    command: ["scan", "."]

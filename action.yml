@@ -1,0 +1,25 @@
+name: leakguard secret scan
+description: Scan the repository for secrets with leakguard. Requires Go on the runner.
+inputs:
+  paths:
+    description: Paths passed to leakguard scan
+    required: false
+    default: "."
+  args:
+    description: Extra flags passed to leakguard scan (for example --format sarif --output results.sarif)
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        LEAKGUARD_PATHS: ${{ inputs.paths }}
+        LEAKGUARD_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+        (cd "$GITHUB_ACTION_PATH" && go build -o "$RUNNER_TEMP/leakguard" ./cmd/leakguard)
+        cd "$GITHUB_WORKSPACE"
+        # Word splitting is intentional so callers can pass several paths.
+        # shellcheck disable=SC2086
+        "$RUNNER_TEMP/leakguard" scan $LEAKGUARD_ARGS $LEAKGUARD_PATHS

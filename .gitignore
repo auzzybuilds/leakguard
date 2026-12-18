@@ -19,3 +19,6 @@ leakguard-out.*
 .DS_Store
 .idea/
 .vscode/
+
+# go test artifacts
+*.test
