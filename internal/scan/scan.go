@@ -100,9 +100,50 @@ func scanLine(line string, findings *[]Finding, path, commit string, lineNo int,
 	}
 	line = strings.TrimSuffix(line, "\r")
 	seen := make(map[string]bool)
+	var lowerLine string
+	lowerReady := false
+	emit := func(r rules.Rule, start, end int) {
+		key := fmt.Sprintf("%d:%d", start, end)
+		if seen[key] {
+			return
+		}
+		seen[key] = true
+		secret := line[start:end]
+		*findings = append(*findings, Finding{
+			RuleID:      r.ID,
+			Description: r.Description,
+			Severity:    r.Severity.String(),
+			Path:        filepath.ToSlash(path),
+			Line:        lineNo,
+			Column:      start + 1,
+			Redacted:    Redact(secret),
+			Fingerprint: Fingerprint(r.ID, path, secret),
+			Commit:      commit,
+		})
+	}
 	for _, r := range rs {
 		if r.Severity < minSeverity {
 			continue
+		}
+		if r.ID == "generic-high-entropy" {
+			scanHighEntropy(line, r, minSeverity, emit)
+			continue
+		}
+		if len(r.Keywords) > 0 {
+			if !lowerReady {
+				lowerLine = strings.ToLower(line)
+				lowerReady = true
+			}
+			found := false
+			for _, kw := range r.Keywords {
+				if strings.Contains(lowerLine, kw) {
+					found = true
+					break
+				}
+			}
+			if !found {
+				continue
+			}
 		}
 		matches := r.Regex.FindAllStringSubmatchIndex(line, -1)
 		for _, m := range matches {
@@ -126,23 +167,50 @@ func scanLine(line string, findings *[]Finding, path, commit string, lineNo int,
 			if r.PlaceholderAware && rules.IsPlaceholder(secret) {
 				continue
 			}
-			key := fmt.Sprintf("%d:%d:%d", start, end, len(secret))
-			if seen[key] {
-				continue
-			}
-			seen[key] = true
-			*findings = append(*findings, Finding{
-				RuleID:      r.ID,
-				Description: r.Description,
-				Severity:    r.Severity.String(),
-				Path:        filepath.ToSlash(path),
-				Line:        lineNo,
-				Column:      start + 1,
-				Redacted:    Redact(secret),
-				Fingerprint: Fingerprint(r.ID, path, secret),
-				Commit:      commit,
-			})
+			emit(r, start, end)
 		}
+	}
+}
+
+func isHighEntropyChar(c byte) bool {
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+		c == '+' || c == '/' || c == '_' || c == '-'
+}
+
+// scanHighEntropy finds long base64-like runs with a single linear pass over
+// the line. This is much faster than running a regular expression over every
+// line and matches the same candidates.
+func scanHighEntropy(line string, r rules.Rule, minSeverity rules.Severity, emit func(r rules.Rule, start, end int)) {
+	if r.Severity < minSeverity || len(line) < 24 {
+		return
+	}
+	for i := 0; i < len(line); {
+		if !isHighEntropyChar(line[i]) {
+			i++
+			continue
+		}
+		start := i
+		for i < len(line) && isHighEntropyChar(line[i]) {
+			i++
+		}
+		end := i
+		for pad := 0; pad < 2 && end < len(line) && line[end] == '='; pad++ {
+			end++
+		}
+		if end-start < 24 {
+			continue
+		}
+		secret := line[start:end]
+		if r.Entropy > 0 && rules.Entropy(secret) < r.Entropy {
+			continue
+		}
+		if r.RequireMix && !rules.HasLetterAndDigit(secret) {
+			continue
+		}
+		if r.PlaceholderAware && rules.IsPlaceholder(secret) {
+			continue
+		}
+		emit(r, start, end)
 	}
 }
 

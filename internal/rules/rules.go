@@ -60,6 +60,9 @@ type Rule struct {
 	RequireMix bool
 	// PlaceholderAware skips values that look like documentation examples.
 	PlaceholderAware bool
+	// Keywords is an optional prefilter. When set, the rule's regexp only
+	// runs on lines that contain at least one keyword (case-insensitive).
+	Keywords []string
 }
 
 // All returns the detectors in priority order. Specific rules come first so
@@ -72,6 +75,7 @@ func All() []Rule {
 			Description: "AWS access key ID",
 			Severity:    Critical,
 			Regex:       regexp.MustCompile(`\b(?:AKIA|ASIA)[0-9A-Z]{16}\b`),
+			Keywords:    []string{"akia", "asia"},
 		},
 		{
 			ID:          "aws-secret-access-key",
@@ -80,48 +84,56 @@ func All() []Rule {
 			Regex:       regexp.MustCompile(`(?i)aws(?:_|-)?secret(?:_|-)?(?:access)?(?:_|-)?key["'\s:=]{0,8}([A-Za-z0-9/+=]{40})`),
 			Group:       1,
 			Entropy:     3.5,
+			Keywords:    []string{"secret"},
 		},
 		{
 			ID:          "github-token",
 			Description: "GitHub personal access or app token",
 			Severity:    Critical,
 			Regex:       regexp.MustCompile(`\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b`),
+			Keywords:    []string{"ghp_", "gho_", "ghu_", "ghs_", "ghr_"},
 		},
 		{
 			ID:          "github-fine-grained-token",
 			Description: "GitHub fine-grained personal access token",
 			Severity:    Critical,
 			Regex:       regexp.MustCompile(`\bgithub_pat_[A-Za-z0-9_]{20,}\b`),
+			Keywords:    []string{"github_pat_"},
 		},
 		{
 			ID:          "slack-token",
 			Description: "Slack API token",
 			Severity:    High,
 			Regex:       regexp.MustCompile(`\bxox[baprs]-[A-Za-z0-9-]{10,}\b`),
+			Keywords:    []string{"xox"},
 		},
 		{
 			ID:          "stripe-live-key",
 			Description: "Stripe live secret or restricted key",
 			Severity:    Critical,
 			Regex:       regexp.MustCompile(`\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b`),
+			Keywords:    []string{"_live_"},
 		},
 		{
 			ID:          "google-api-key",
 			Description: "Google API key",
 			Severity:    High,
 			Regex:       regexp.MustCompile(`\bAIza[0-9A-Za-z_\-]{35}\b`),
+			Keywords:    []string{"aiza"},
 		},
 		{
 			ID:          "private-key",
 			Description: "Private key block (PEM)",
 			Severity:    Critical,
 			Regex:       regexp.MustCompile(`-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----`),
+			Keywords:    []string{"private key"},
 		},
 		{
 			ID:          "jwt",
 			Description: "JSON Web Token",
 			Severity:    High,
 			Regex:       regexp.MustCompile(`\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b`),
+			Keywords:    []string{"eyj"},
 		},
 		{
 			ID:               "generic-secret-assignment",
@@ -131,6 +143,7 @@ func All() []Rule {
 			Group:            1,
 			Entropy:          3.0,
 			PlaceholderAware: true,
+			Keywords:         []string{"password", "passwd", "pwd", "secret", "token", "api", "access", "auth", "client"},
 		},
 		{
 			ID:               "generic-high-entropy",
