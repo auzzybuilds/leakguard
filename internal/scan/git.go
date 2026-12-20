@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/auzzybuilds/leakguard/internal/rules"
+	"github.com/verkstaddev/leakguard/internal/rules"
 )
 
 // GitOptions controls a git history scan.

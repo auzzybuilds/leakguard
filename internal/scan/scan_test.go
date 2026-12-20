@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/auzzybuilds/leakguard/internal/rules"
+	"github.com/verkstaddev/leakguard/internal/rules"
 )
 
 // Synthetic credentials are assembled at runtime so no full key literal is

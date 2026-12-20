@@ -64,13 +64,13 @@ Raw output:
 ```text
 goos: linux
 goarch: amd64
-pkg: github.com/auzzybuilds/leakguard/internal/scan
+pkg: github.com/verkstaddev/leakguard/internal/scan
 cpu: AMD Ryzen 7 3800X 8-Core Processor             
 BenchmarkScanDataClean          	    1321	    967700 ns/op	  21.69 MB/s	   34049 B/op	       3 allocs/op
 BenchmarkScanDataNoEntropy      	    8718	    137495 ns/op	 152.68 MB/s	   35200 B/op	       4 allocs/op
 BenchmarkGenericHighEntropyRule 	    6460	    220838 ns/op	   10624 B/op	       3 allocs/op
 PASS
-ok  	github.com/auzzybuilds/leakguard/internal/scan	4.966s
+ok  	github.com/verkstaddev/leakguard/internal/scan	4.966s
 ```
 
 - `BenchmarkScanDataClean` scans a 21 KB in-memory buffer with all rules,
@@ -110,7 +110,7 @@ for starting the process and reading 10 MB from disk in this environment.
 ## Reproduce
 
 ```bash
-git clone https://github.com/auzzybuilds/leakguard.git
+git clone https://github.com/verkstaddev/leakguard.git
 cd leakguard
 make corpus         # builds, generates corpus, scans it
 make bench          # Go microbenchmarks

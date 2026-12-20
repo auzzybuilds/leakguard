@@ -1,3 +1,3 @@
-module github.com/auzzybuilds/leakguard
+module github.com/verkstaddev/leakguard
 
 go 1.23

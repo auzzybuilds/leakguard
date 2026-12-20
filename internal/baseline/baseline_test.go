@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/auzzybuilds/leakguard/internal/scan"
+	"github.com/verkstaddev/leakguard/internal/scan"
 )
 
 func TestBuildSaveLoadFilterRoundtrip(t *testing.T) {

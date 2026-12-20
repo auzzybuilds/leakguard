@@ -7,8 +7,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/auzzybuilds/leakguard/internal/rules"
-	"github.com/auzzybuilds/leakguard/internal/scan"
+	"github.com/verkstaddev/leakguard/internal/rules"
+	"github.com/verkstaddev/leakguard/internal/scan"
 )
 
 // Version is reported in SARIF tool metadata.
@@ -195,7 +195,7 @@ func writeSARIF(w io.Writer, findings []scan.Finding) error {
 			Tool: sarifTool{Driver: sarifDriver{
 				Name:           "leakguard",
 				Version:        ToolVersion,
-				InformationURI: "https://github.com/auzzybuilds/leakguard",
+				InformationURI: "https://github.com/verkstaddev/leakguard",
 				Rules:          ruleList,
 			}},
 			Results: results,

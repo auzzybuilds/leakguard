@@ -11,10 +11,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/auzzybuilds/leakguard/internal/baseline"
-	"github.com/auzzybuilds/leakguard/internal/output"
-	"github.com/auzzybuilds/leakguard/internal/rules"
-	"github.com/auzzybuilds/leakguard/internal/scan"
+	"github.com/verkstaddev/leakguard/internal/baseline"
+	"github.com/verkstaddev/leakguard/internal/output"
+	"github.com/verkstaddev/leakguard/internal/rules"
+	"github.com/verkstaddev/leakguard/internal/scan"
 )
 
 // version is overridden at release build time with -ldflags.

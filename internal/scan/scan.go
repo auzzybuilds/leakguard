@@ -11,8 +11,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/auzzybuilds/leakguard/internal/ignore"
-	"github.com/auzzybuilds/leakguard/internal/rules"
+	"github.com/verkstaddev/leakguard/internal/ignore"
+	"github.com/verkstaddev/leakguard/internal/rules"
 )
 
 // Finding is one potential secret.

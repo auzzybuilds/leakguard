@@ -6,7 +6,7 @@ import (
 	"os"
 	"sort"
 
-	"github.com/auzzybuilds/leakguard/internal/scan"
+	"github.com/verkstaddev/leakguard/internal/scan"
 )
 
 // File is the on-disk baseline format.

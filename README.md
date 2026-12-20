@@ -1,6 +1,6 @@
 # leakguard
 
-[![CI](https://github.com/auzzybuilds/leakguard/actions/workflows/ci.yml/badge.svg)](https://github.com/auzzybuilds/leakguard/actions/workflows/ci.yml)
+[![CI](https://github.com/verkstaddev/leakguard/actions/workflows/ci.yml/badge.svg)](https://github.com/verkstaddev/leakguard/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/Go-1.23-00ADD8?logo=go&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
@@ -127,7 +127,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - uses: auzzybuilds/leakguard@v1
+      - uses: verkstaddev/leakguard@v1
         with:
           args: "--format sarif --output leakguard.sarif"
 ```
